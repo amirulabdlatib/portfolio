@@ -3,13 +3,8 @@ import { Certifications } from "@/components/certifications";
 import { Hero } from "@/components/hero";
 import { Navbar } from "@/components/navbar";
 import { Stats } from "@/components/stats";
-
-// Placeholders so the navbar links have somewhere to go; replace with the real sections
-const SECTIONS = [
-    { id: "work", label: "02 — Work" },
-    { id: "toolbox", label: "03 — Toolbox" },
-    { id: "contact", label: "04 — Contact" },
-];
+import { Toolbox } from "@/components/toolbox";
+import { Work } from "@/components/work/work";
 
 export default function Home() {
     return (
@@ -20,11 +15,12 @@ export default function Home() {
                 <Stats />
                 <About />
                 <Certifications />
-                {SECTIONS.map(({ id, label }) => (
-                    <section key={id} id={id} className="min-h-dvh px-6 py-14">
-                        <h2 className="font-mono text-label text-accent uppercase">{label}</h2>
-                    </section>
-                ))}
+                <Work />
+                <Toolbox />
+                {/* Placeholder so the Contact links have somewhere to go; replace with the real section */}
+                <section id="contact" className="min-h-dvh px-6 py-14">
+                    <h2 className="font-mono text-label text-accent uppercase">04 — Contact</h2>
+                </section>
             </main>
         </>
     );

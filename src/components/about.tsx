@@ -1,10 +1,9 @@
+import { SectionLabel } from "./section-label";
+
 export function About() {
     return (
         <section id="about" aria-labelledby="about-title" className="px-6 py-14">
-            <p className="flex items-center gap-4 font-mono text-accent text-label uppercase">
-                01 — About
-                <span aria-hidden="true" className="flex-1 border-border border-t" />
-            </p>
+            <SectionLabel>01 — About</SectionLabel>
 
             <div className="mt-8 flex flex-col gap-8 desktop:flex-row desktop:items-center desktop:gap-12">
                 {/* Placeholder until there is a profile photo */}
