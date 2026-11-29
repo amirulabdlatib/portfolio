@@ -28,6 +28,15 @@ export const metadata: Metadata = {
     metadataBase: new URL("https://amirul.app"),
     title: { default: title, template: "%s · Amirul Abd Latib" },
     description,
+    // src/app/favicon.ico is picked up by Next.js itself, so it isn't listed here
+    icons: {
+        icon: [
+            { url: "/favicon/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+            { url: "/favicon/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+        ],
+        apple: "/favicon/apple-touch-icon.png",
+    },
+    manifest: "/favicon/site.webmanifest",
     openGraph: {
         type: "website",
         url: "https://amirul.app",

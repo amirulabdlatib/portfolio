@@ -126,6 +126,107 @@
     --text-label: 0.75rem;
     --text-label--line-height: 1.4;
     --text-label--letter-spacing: 0.08em;
+
+}
+
+/* Hero code card (section 6.2): dark in both themes, only the border changes */
+:root {
+    --code-bg: #18181b;
+    --code-border: #18181b;
+    --code-line: #27272a;
+    --code-dot: #3f3f46;
+    --code-fg: #e4e4e7;
+    --code-muted: #a1a1aa;
+    --code-comment: #71717a;
+    --code-key: #fb923c;
+    --code-string: #86efac;
+}
+
+.dark {
+    --code-border: #27272a;
+}
+
+@theme inline {
+    --color-code-bg: var(--code-bg);
+    --color-code-border: var(--code-border);
+    --color-code-line: var(--code-line);
+    --color-code-dot: var(--code-dot);
+    --color-code-fg: var(--code-fg);
+    --color-code-muted: var(--code-muted);
+    --color-code-comment: var(--code-comment);
+    --color-code-key: var(--code-key);
+    --color-code-string: var(--code-string);
+}
+
+/* Hero entrance (section 10.2). Tune per element with the --enter-* variables. */
+@layer components {
+    .enter {
+        @media (prefers-reduced-motion: no-preference) {
+            animation: enter var(--enter-duration, 480ms) --theme(--ease-out) var(--enter-delay, 0ms) backwards;
+        }
+    }
+
+    /* Code card typing (section 10.4): starts at 880ms, once the card is in */
+    @media (prefers-reduced-motion: no-preference) {
+        .code-line {
+            animation: code-line 200ms --theme(--ease-out) calc(880ms + var(--line) * 90ms) backwards;
+        }
+
+        /* The last line (the 8th) also types out, 35ms for each of 10 characters */
+        .code-typed {
+            animation: code-type 350ms steps(10) 1510ms backwards;
+        }
+
+        /* Hidden until typing ends, then blinks */
+        .code-cursor {
+            animation:
+                blink 1s steps(1) 1860ms infinite,
+                hidden 1860ms;
+        }
+    }
+
+    .blueprint-grid {
+        background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+        background-size: 40px 40px;
+        mask-image: radial-gradient(ellipse at 30% 40%, black 20%, transparent 70%);
+    }
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        translate: 0 var(--enter-y, 0px);
+        scale: var(--enter-scale, 1);
+    }
+}
+
+@keyframes code-line {
+    from {
+        opacity: 0;
+        translate: -4px 0;
+    }
+}
+
+@keyframes code-type {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0);
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes hidden {
+    from,
+    to {
+        opacity: 0;
+    }
 }
 
 @layer base {

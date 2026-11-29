@@ -1,9 +1,28 @@
-import Image from "next/image";
+import { Hero } from "@/components/hero";
+import { Navbar } from "@/components/navbar";
+import { Stats } from "@/components/stats";
+
+// Placeholders so the navbar links have somewhere to go; replace with the real sections
+const SECTIONS = [
+    { id: "about", label: "01 — About" },
+    { id: "work", label: "02 — Work" },
+    { id: "toolbox", label: "03 — Toolbox" },
+    { id: "contact", label: "04 — Contact" },
+];
 
 export default function Home() {
     return (
-        <div className="">
-            <main className=""></main>
-        </div>
+        <>
+            <Navbar />
+            <main id="main" tabIndex={-1} className="outline-none">
+                <Hero />
+                <Stats />
+                {SECTIONS.map(({ id, label }) => (
+                    <section key={id} id={id} className="min-h-dvh px-6 py-14">
+                        <h2 className="font-mono text-label text-accent uppercase">{label}</h2>
+                    </section>
+                ))}
+            </main>
+        </>
     );
 }
