@@ -16,8 +16,10 @@ export default function Home() {
         <>
             <Navbar />
             <main id="main" tabIndex={-1} className="outline-none">
-                <Hero />
-                <Stats />
+                <div className="desktop:flex desktop:min-h-[calc(100dvh-3.5rem)] desktop:flex-col">
+                    <Hero />
+                    <Stats />
+                </div>
                 <About />
                 <Certifications />
                 {SECTIONS.map(({ id, label }) => (

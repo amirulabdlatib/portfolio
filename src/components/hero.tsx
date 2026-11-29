@@ -44,11 +44,11 @@ export function Hero() {
     const previous = (index + PHRASES.length - 1) % PHRASES.length;
 
     return (
-        <section className="relative isolate px-6 py-14 desktop:py-28">
+        <section className="relative isolate px-6 py-14 desktop:flex desktop:flex-1 desktop:flex-col desktop:justify-center">
             <div aria-hidden="true" className="blueprint-grid enter absolute inset-0 -z-10 [--enter-duration:800ms]" />
 
             {/* The grid spans the screen; the content stops at 1280px so the columns stay close */}
-            <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-12">
+            <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-12">
                 <div className="min-w-0 flex-[1_1_35rem]">
                     <h1 aria-label={HEADLINE} className="enter grid min-h-[2em] text-hero [--enter-delay:80ms] [--enter-duration:560ms] [--enter-y:16px]">
                         {/* All phrases share one grid cell, so the tallest one sets the height */}
