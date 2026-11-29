@@ -2,6 +2,12 @@
 
 # Portfolio
 
+## Design
+
+The design spec is in `docs/DESIGN.md`. Read it before working on any UI, and
+follow its colour tokens, typography, layout, components, accessibility and
+animation rules.
+
 ## Skills
 
 Use the `modern-web-guidance` skill when coding. Invoke it **before** writing or
