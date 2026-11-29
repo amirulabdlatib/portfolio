@@ -1,26 +1,162 @@
 @import "tailwindcss";
 
+/* `dark:` follows the class set by next-themes, not the OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colour tokens (docs/DESIGN.md section 2) */
 :root {
-    --background: #ffffff;
-    --foreground: #171717;
+    color-scheme: light;
+
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --border: #e4e4e7;
+    --text: #18181b;
+    --muted: #52525b;
+    --nav-bg: rgba(250, 250, 250, 0.85);
+    --accent: #c2410c;
+    --on-accent: #ffffff;
+    --soft: #fff1e8;
+    --grid: rgba(194, 65, 12, 0.08);
+    --ink-bg: #18181b;
+    --ink-fg: #fafafa;
+    --ink-hi: #fb923c;
+    --ink-btn-bg: #fafafa;
+    --ink-btn-fg: #18181b;
+    --ink-line: rgba(250, 250, 250, 0.55);
+    --ink-muted: rgba(250, 250, 250, 0.72);
+    --ok: #16a34a;
+
+    /* Motion durations (section 10.1) */
+    --dur-fast: 200ms;
+    --dur-base: 320ms;
+    --dur-slow: 560ms;
 }
 
+.dark {
+    color-scheme: dark;
+
+    --bg: #09090b;
+    --surface: #18181b;
+    --border: #27272a;
+    --text: #fafafa;
+    --muted: #a1a1aa;
+    --nav-bg: rgba(9, 9, 11, 0.82);
+    --accent: #fb923c;
+    --on-accent: #09090b;
+    --soft: #2a1a10;
+    --grid: rgba(251, 146, 60, 0.1);
+    --ink-bg: #2a1a10;
+    --ink-hi: #fb923c;
+    --ink-btn-bg: #fb923c;
+    --ink-btn-fg: #09090b;
+    --ink-line: rgba(250, 250, 250, 0.4);
+    --ink-muted: #a1a1aa;
+}
+
+/* Exposes the tokens as utilities: bg-surface, text-muted, border-text, ... */
 @theme inline {
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --font-sans: var(--font-geist-sans);
-    --font-mono: var(--font-geist-mono);
+    --color-bg: var(--bg);
+    --color-surface: var(--surface);
+    --color-border: var(--border);
+    --color-text: var(--text);
+    --color-muted: var(--muted);
+    --color-nav-bg: var(--nav-bg);
+    --color-accent: var(--accent);
+    --color-on-accent: var(--on-accent);
+    --color-soft: var(--soft);
+    --color-grid: var(--grid);
+    --color-ink-bg: var(--ink-bg);
+    --color-ink-fg: var(--ink-fg);
+    --color-ink-hi: var(--ink-hi);
+    --color-ink-btn-bg: var(--ink-btn-bg);
+    --color-ink-btn-fg: var(--ink-btn-fg);
+    --color-ink-line: var(--ink-line);
+    --color-ink-muted: var(--ink-muted);
+    --color-ok: var(--ok);
+
+    --font-sans: var(--font-inter), system-ui, sans-serif;
+    --font-display: var(--font-inter-tight), system-ui, sans-serif;
+    --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --background: #0a0a0a;
-        --foreground: #ededed;
+@theme {
+    /* The design's only breakpoint (720px): `desktop:` and `max-desktop:` */
+    --breakpoint-desktop: 45rem;
+
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+    /* Type scale (section 3), in rem so it follows the user's font size */
+    --text-hero: clamp(2.75rem, 6vw, 5rem);
+    --text-hero--line-height: 0.98;
+    --text-hero--letter-spacing: -0.045em;
+    --text-hero--font-weight: 800;
+
+    --text-contact: clamp(2.75rem, 7vw, 6.5rem);
+    --text-contact--line-height: 0.95;
+    --text-contact--letter-spacing: -0.05em;
+    --text-contact--font-weight: 800;
+
+    --text-section: clamp(1.875rem, 3.6vw, 3rem);
+    --text-section--line-height: 1.05;
+    --text-section--letter-spacing: -0.035em;
+    --text-section--font-weight: 700;
+
+    --text-featured: clamp(1.875rem, 3.4vw, 2.75rem);
+    --text-featured--line-height: 1.02;
+    --text-featured--letter-spacing: -0.04em;
+    --text-featured--font-weight: 800;
+
+    --text-stat: 3.5rem;
+    --text-stat--line-height: 1;
+    --text-stat--letter-spacing: -0.045em;
+    --text-stat--font-weight: 800;
+
+    --text-stack: clamp(1.375rem, 2.6vw, 1.875rem);
+    --text-stack--line-height: 1.25;
+    --text-stack--letter-spacing: -0.02em;
+    --text-stack--font-weight: 700;
+
+    --text-project: 1.375rem;
+    --text-project--line-height: 1.2;
+    --text-project--letter-spacing: -0.02em;
+    --text-project--font-weight: 700;
+
+    /* Mono labels, nav and meta: pair with `font-mono uppercase` */
+    --text-label: 0.75rem;
+    --text-label--line-height: 1.4;
+    --text-label--letter-spacing: 0.08em;
+}
+
+@layer base {
+    html {
+        /* Matches the footer so overscroll never shows a light strip */
+        background-color: var(--ink-bg);
+        /* Keeps anchor targets clear of the 56px sticky navbar */
+        scroll-padding-block-start: 3.5rem;
     }
-}
 
-body {
-    background: var(--background);
-    color: var(--foreground);
-    font-family: Arial, Helvetica, sans-serif;
+    body {
+        /* Covers the page, including behind the translucent navbar */
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+    }
+
+    main {
+        /* Pushes the footer to the bottom on short pages */
+        flex: 1;
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: --theme(--font-display);
+        text-wrap: balance;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
 }
