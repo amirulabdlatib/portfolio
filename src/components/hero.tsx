@@ -44,7 +44,8 @@ export function Hero() {
     const previous = (index + PHRASES.length - 1) % PHRASES.length;
 
     return (
-        <section className="@container relative isolate px-6 py-14 desktop:flex desktop:flex-1 desktop:flex-col desktop:justify-center">
+        // Fills the first screen (minus the 56px navbar) on landscape screens only; on tall portrait tablets it would leave a big gap
+        <section className="@container relative isolate px-6 py-14 desktop:landscape:flex desktop:landscape:min-h-[calc(100dvh-3.5rem)] desktop:landscape:flex-col desktop:landscape:justify-center">
             <div aria-hidden="true" className="blueprint-grid enter absolute inset-0 -z-10 [--enter-duration:800ms]" />
 
             {/* The grid spans the screen; the content stops at 1280px so the columns stay close.

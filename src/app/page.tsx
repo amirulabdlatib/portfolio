@@ -16,11 +16,8 @@ export default function Home() {
         <>
             <Navbar />
             <main id="main" tabIndex={-1} className="outline-none">
-                {/* Fills the first screen only on wide screens; on tall portrait tablets it would leave a big gap */}
-                <div className="desktop:landscape:flex desktop:landscape:min-h-[calc(100dvh-3.5rem)] desktop:landscape:flex-col">
-                    <Hero />
-                    <Stats />
-                </div>
+                <Hero />
+                <Stats />
                 <About />
                 <Certifications />
                 {SECTIONS.map(({ id, label }) => (
