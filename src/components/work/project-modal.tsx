@@ -54,7 +54,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
             className="project-modal m-auto max-h-[88dvh] w-[calc(100%-2.5rem)] max-w-160 overflow-y-auto overscroll-contain rounded-2xl border border-border bg-surface text-text shadow-[0_24px_64px_rgb(0_0_0/0.25)] backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-[rgb(9_9_11/0.6)] backdrop:backdrop-blur-xs"
         >
             {/* Grows past 16:7 if the NDA page needs it */}
-            <div className="relative flex aspect-16/7 items-center justify-center border-border border-b bg-soft p-6">
+            <div className="relative flex aspect-16/7 items-center justify-center border-border border-b p-6">
                 {project.category === "pro" ? (
                     <NdaVisual pageClassName="h-28 desktop:h-40" />
                 ) : project.image ? (

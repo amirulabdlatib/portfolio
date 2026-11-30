@@ -53,61 +53,71 @@ export function NdaVisual({ pageClassName }: { pageClassName: string }) {
     );
 }
 
-/** Small visual beside a list row: a browser frame for side projects (with the screenshot, if there is one), the NDA page for pro work. Decorative. */
+/** Small visual beside a list row: the NDA page for pro work, the screenshot if a side project has one, otherwise a browser frame. Decorative. */
 export function ProjectThumb({ project }: { project: Project }) {
+    if (project.category === "pro") {
+        return (
+            <div aria-hidden="true" className="flex h-25 w-40 shrink-0 items-center justify-center">
+                <NdaPage className="h-full" />
+            </div>
+        );
+    }
+
+    if (project.image) {
+        return (
+            <div aria-hidden="true" className="relative h-25 w-40 shrink-0 overflow-hidden rounded-md border border-border bg-soft">
+                <Screenshot image={project.image} sizes="160px" />
+            </div>
+        );
+    }
+
     return (
         <div aria-hidden="true" className="flex h-25 w-40 shrink-0 rounded-md border border-border bg-soft p-2.5">
-            {project.category === "side" ? (
-                <div className="flex flex-1 flex-col overflow-hidden rounded border border-border bg-surface">
-                    <div className="flex gap-0.5 border-border border-b px-1.5 py-1">
-                        <Dots size="size-1" />
-                    </div>
-                    {project.image ? (
-                        <div className="relative flex-1">
-                            <Screenshot image={project.image} sizes="160px" />
-                        </div>
-                    ) : (
-                        <div className="grid flex-1 place-items-center font-mono text-[0.625rem] text-muted">{project.domain}</div>
-                    )}
+            <div className="flex flex-1 flex-col overflow-hidden rounded border border-border bg-surface">
+                <div className="flex gap-0.5 border-border border-b px-1.5 py-1">
+                    <Dots size="size-1" />
                 </div>
-            ) : (
-                <div className="flex flex-1 items-center justify-center">
-                    <NdaPage className="h-full" />
-                </div>
-            )}
+                <div className="grid flex-1 place-items-center font-mono text-[0.625rem] text-muted">{project.domain}</div>
+            </div>
         </div>
     );
 }
 
-/** Large 16:10 visual for the featured project */
+/** Large 16:10 visual for the featured project: the NDA page for pro work, the screenshot if a side project has one, otherwise a browser frame */
 export function ProjectHero({ project }: { project: Project }) {
-    return (
-        <div className="flex aspect-16/10 min-h-0 min-w-0 max-w-xl flex-[1_1_32.5rem] self-start overflow-hidden rounded-[0.625rem] border border-border bg-soft p-6">
-            {project.category === "side" ? (
-                <div aria-hidden="true" className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-border bg-surface">
-                    <div className="flex items-center gap-1.5 border-border border-b px-2.5 py-1.5">
-                        <Dots size="size-1.5" />
-                        <span className="ml-2 font-mono text-[0.6875rem] text-muted">{project.domain}</span>
-                    </div>
-                    {project.image ? (
-                        <div className="relative min-h-0 flex-1">
-                            <Screenshot image={project.image} sizes="(width < 45rem) 100vw, 576px" />
-                        </div>
-                    ) : (
-                        <svg aria-hidden="true" viewBox="0 0 300 140" preserveAspectRatio="none" className="min-h-0 w-full flex-1">
-                            <rect x="20" y="22" width="140" height="14" rx="4" className="fill-text opacity-80" />
-                            <rect x="20" y="44" width="100" height="8" rx="4" className="fill-muted opacity-50" />
-                            <rect x="20" y="64" width="56" height="18" rx="5" className="fill-accent" />
-                            <rect x="190" y="18" width="90" height="70" rx="8" strokeDasharray="4 4" className="fill-soft stroke-accent" />
-                            {[20, 110, 200].map((x) => (
-                                <rect key={x} x={x} y="102" width="80" height="26" rx="6" className="fill-soft" />
-                            ))}
-                        </svg>
-                    )}
-                </div>
-            ) : (
+    if (project.category === "pro") {
+        return (
+            <div className="flex aspect-16/10 min-w-0 max-w-xl flex-[1_1_32.5rem] self-start">
                 <NdaVisual pageClassName="h-[min(11rem,60%)]" />
-            )}
+            </div>
+        );
+    }
+
+    if (project.image) {
+        return (
+            <div aria-hidden="true" className="relative aspect-16/10 min-w-0 max-w-xl flex-[1_1_32.5rem] self-start overflow-hidden rounded-[0.625rem] border border-border bg-soft">
+                <Screenshot image={project.image} sizes="(width < 45rem) 100vw, 576px" />
+            </div>
+        );
+    }
+
+    return (
+        <div aria-hidden="true" className="flex aspect-16/10 min-h-0 min-w-0 max-w-xl flex-[1_1_32.5rem] self-start overflow-hidden rounded-[0.625rem] border border-border bg-soft p-6">
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-border bg-surface">
+                <div className="flex items-center gap-1.5 border-border border-b px-2.5 py-1.5">
+                    <Dots size="size-1.5" />
+                    <span className="ml-2 font-mono text-[0.6875rem] text-muted">{project.domain}</span>
+                </div>
+                <svg aria-hidden="true" viewBox="0 0 300 140" preserveAspectRatio="none" className="min-h-0 w-full flex-1">
+                    <rect x="20" y="22" width="140" height="14" rx="4" className="fill-text opacity-80" />
+                    <rect x="20" y="44" width="100" height="8" rx="4" className="fill-muted opacity-50" />
+                    <rect x="20" y="64" width="56" height="18" rx="5" className="fill-accent" />
+                    <rect x="190" y="18" width="90" height="70" rx="8" strokeDasharray="4 4" className="fill-soft stroke-accent" />
+                    {[20, 110, 200].map((x) => (
+                        <rect key={x} x={x} y="102" width="80" height="26" rx="6" className="fill-soft" />
+                    ))}
+                </svg>
+            </div>
         </div>
     );
 }

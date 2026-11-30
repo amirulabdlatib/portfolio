@@ -7,18 +7,12 @@ const STEPS = [
     { title: "Ship", note: "Live, supported and maintained" },
 ];
 
-/** 4:5 blueprint tile in place of a photo: how I work, as accent-bordered steps joined by dashed lines */
+/** 4:5 column in place of a photo: how I work, as accent-bordered steps joined by dashed lines. No tile around it */
 function Process() {
     return (
-        // No overflow clip, so the tile grows past 4:5 if the user's text size needs it
-        <div className="relative flex aspect-4/5 w-full max-w-70 shrink-0 flex-col rounded-xl border border-border bg-soft p-6">
-            <div aria-hidden="true" className="blueprint-grid absolute inset-0 rounded-[inherit]" />
-
-            <p id="process-title" className="relative font-mono text-[0.625rem] text-muted uppercase tracking-[0.06em]">
-                How I work
-            </p>
-
-            <ol aria-labelledby="process-title" className="relative mt-4 flex flex-1 flex-col font-mono">
+        // No overflow clip, so it grows past 4:5 if the user's text size needs it
+        <div className="flex aspect-4/5 w-full max-w-70 shrink-0 flex-col">
+            <ol aria-label="How I work" className="flex flex-1 flex-col font-mono">
                 {STEPS.map(({ title, note }, index) => {
                     // The first step is filled: it's where the heading says to start
                     const first = index === 0;
@@ -52,8 +46,7 @@ export function About() {
                         Start with your needs, not with code.
                     </h2>
                     <p className="mt-6 text-pretty text-[1.0625rem]">
-                        Full-stack developer and AWS Certified Solutions Architect based in Kuala Lumpur. Before I write any code, I take the time to understand how your business works, where it gets stuck, and what a good result looks like
-                        for you.
+                        Full-stack developer based in Kuala Lumpur. Before I write any code, I take the time to understand how your business works, where it gets stuck, and what a good result looks like for you.
                     </p>
                 </div>
             </div>
