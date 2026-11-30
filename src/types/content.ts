@@ -1,3 +1,5 @@
+import type { StaticImageData } from "next/image";
+
 export type Project = {
     name: string;
     purpose: string;
@@ -12,10 +14,14 @@ export type Project = {
           domain: string;
           /** Live site. Adds the "Visit live site" link and the "Live" tag */
           url?: string;
+          /** Screenshot, imported from `src/assets/projects/`. Replaces the drawn placeholder */
+          image?: StaticImageData;
       }
     | {
           /** Under NDA: always shown with the NDA page illustration, never screenshots */
           category: "pro";
+          /** Client's industry, shown in the tag (`Professional · Edtech`) */
+          industry: string;
       }
 );
 

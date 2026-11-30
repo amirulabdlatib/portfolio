@@ -1,3 +1,4 @@
+import Image, { type StaticImageData } from "next/image";
 import type { Project } from "@/types/content";
 
 function Dots({ size }: { size: string }) {
@@ -19,6 +20,11 @@ const LINES = [
     [118, 62, 34, false],
     [130, 12, 72, false],
 ] as const;
+
+/** A side project's screenshot, filling its (positioned) parent from the top. `sizes` is its rendered width. */
+export function Screenshot({ image, sizes, alt = "" }: { image: StaticImageData; sizes: string; alt?: string }) {
+    return <Image src={image} alt={alt} fill sizes={sizes} placeholder="blur" className="object-cover object-top" />;
+}
 
 /** A confidential page with redacted lines. Professional work is under NDA, so every pro project shows this instead of screenshots. Decorative. */
 function NdaPage({ className }: { className: string }) {
@@ -47,7 +53,7 @@ export function NdaVisual({ pageClassName }: { pageClassName: string }) {
     );
 }
 
-/** Small visual beside a list row: a browser frame for side projects (until there are screenshots), the NDA page for pro work. Decorative. */
+/** Small visual beside a list row: a browser frame for side projects (with the screenshot, if there is one), the NDA page for pro work. Decorative. */
 export function ProjectThumb({ project }: { project: Project }) {
     return (
         <div aria-hidden="true" className="flex h-25 w-40 shrink-0 rounded-md border border-border bg-soft p-2.5">
@@ -56,7 +62,13 @@ export function ProjectThumb({ project }: { project: Project }) {
                     <div className="flex gap-0.5 border-border border-b px-1.5 py-1">
                         <Dots size="size-1" />
                     </div>
-                    <div className="grid flex-1 place-items-center font-mono text-[0.625rem] text-muted">{project.domain}</div>
+                    {project.image ? (
+                        <div className="relative flex-1">
+                            <Screenshot image={project.image} sizes="160px" />
+                        </div>
+                    ) : (
+                        <div className="grid flex-1 place-items-center font-mono text-[0.625rem] text-muted">{project.domain}</div>
+                    )}
                 </div>
             ) : (
                 <div className="flex flex-1 items-center justify-center">
@@ -77,15 +89,21 @@ export function ProjectHero({ project }: { project: Project }) {
                         <Dots size="size-1.5" />
                         <span className="ml-2 font-mono text-[0.6875rem] text-muted">{project.domain}</span>
                     </div>
-                    <svg aria-hidden="true" viewBox="0 0 300 140" preserveAspectRatio="none" className="min-h-0 w-full flex-1">
-                        <rect x="20" y="22" width="140" height="14" rx="4" className="fill-text opacity-80" />
-                        <rect x="20" y="44" width="100" height="8" rx="4" className="fill-muted opacity-50" />
-                        <rect x="20" y="64" width="56" height="18" rx="5" className="fill-accent" />
-                        <rect x="190" y="18" width="90" height="70" rx="8" strokeDasharray="4 4" className="fill-soft stroke-accent" />
-                        {[20, 110, 200].map((x) => (
-                            <rect key={x} x={x} y="102" width="80" height="26" rx="6" className="fill-soft" />
-                        ))}
-                    </svg>
+                    {project.image ? (
+                        <div className="relative min-h-0 flex-1">
+                            <Screenshot image={project.image} sizes="(width < 45rem) 100vw, 576px" />
+                        </div>
+                    ) : (
+                        <svg aria-hidden="true" viewBox="0 0 300 140" preserveAspectRatio="none" className="min-h-0 w-full flex-1">
+                            <rect x="20" y="22" width="140" height="14" rx="4" className="fill-text opacity-80" />
+                            <rect x="20" y="44" width="100" height="8" rx="4" className="fill-muted opacity-50" />
+                            <rect x="20" y="64" width="56" height="18" rx="5" className="fill-accent" />
+                            <rect x="190" y="18" width="90" height="70" rx="8" strokeDasharray="4 4" className="fill-soft stroke-accent" />
+                            {[20, 110, 200].map((x) => (
+                                <rect key={x} x={x} y="102" width="80" height="26" rx="6" className="fill-soft" />
+                            ))}
+                        </svg>
+                    )}
                 </div>
             ) : (
                 <NdaVisual pageClassName="h-[min(11rem,60%)]" />

@@ -3,7 +3,7 @@
 import { type PointerEvent, useEffect, useRef } from "react";
 import type { Project } from "@/types/content";
 import { projectTag } from "./project-tag";
-import { NdaVisual } from "./project-visual";
+import { NdaVisual, Screenshot } from "./project-visual";
 
 const LABEL = "mb-1 font-mono text-accent text-xs";
 
@@ -55,7 +55,13 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
         >
             {/* Grows past 16:7 if the NDA page needs it */}
             <div className="relative flex aspect-16/7 items-center justify-center border-border border-b bg-soft p-6">
-                {project.category === "side" ? <p className="font-mono text-muted text-xs">screenshot placeholder</p> : <NdaVisual pageClassName="h-28 desktop:h-40" />}
+                {project.category === "pro" ? (
+                    <NdaVisual pageClassName="h-28 desktop:h-40" />
+                ) : project.image ? (
+                    <Screenshot image={project.image} sizes="(width < 45rem) 100vw, 640px" alt={`Screenshot of ${project.name}`} />
+                ) : (
+                    <p className="font-mono text-muted text-xs">screenshot placeholder</p>
+                )}
                 <button type="button" onClick={requestClose} aria-label="Close project details" className="absolute top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full border border-border bg-surface">
                     <span aria-hidden="true">✕</span>
                 </button>
