@@ -99,7 +99,8 @@ export function Navbar() {
                 {/* A dropdown panel on mobile, an inline row from 720px up */}
                 <div
                     id="nav-menu"
-                    className={`max-desktop:absolute max-desktop:inset-x-0 max-desktop:top-full max-desktop:max-h-[calc(100dvh-3.5rem)] max-desktop:overflow-y-auto max-desktop:border-b max-desktop:border-text max-desktop:bg-bg max-desktop:shadow-[0_16px_32px_rgb(0_0_0/0.12)] desktop:flex desktop:pl-2 ${open ? "" : "max-desktop:hidden"}`}
+                    data-open={open ? "" : undefined}
+                    className={`nav-panel max-desktop:absolute max-desktop:inset-x-0 max-desktop:top-full max-desktop:max-h-[calc(100dvh-3.5rem)] max-desktop:overflow-y-auto max-desktop:border-b max-desktop:border-text max-desktop:bg-bg max-desktop:shadow-[0_16px_32px_rgb(0_0_0/0.12)] desktop:flex desktop:pl-2 ${open ? "" : "max-desktop:hidden"}`}
                 >
                     <ul className="desktop:flex">
                         {LINKS.map(({ id, number, label }) => (

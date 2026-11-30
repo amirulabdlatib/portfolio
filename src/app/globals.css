@@ -185,6 +185,34 @@
         }
     }
 
+    /* Mobile menu panel (section 6.1): drops in and fades on open, reverses on close */
+    .nav-panel {
+        @media (width < 45rem) {
+            --nav-shift: -8px;
+            transition: display, opacity, translate;
+            transition-duration: var(--dur-fast);
+            transition-timing-function: --theme(--ease-out);
+            /* Separate from the shorthand so older browsers keep the transition */
+            transition-behavior: allow-discrete;
+
+            &:not([data-open]) {
+                opacity: 0;
+                translate: 0 var(--nav-shift);
+                transition-timing-function: --theme(--ease-in);
+            }
+
+            @starting-style {
+                opacity: 0;
+                translate: 0 var(--nav-shift);
+            }
+
+            /* Fade only, no movement */
+            @media (prefers-reduced-motion: reduce) {
+                --nav-shift: 0px;
+            }
+        }
+    }
+
     .blueprint-grid {
         background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
         background-size: 40px 40px;
