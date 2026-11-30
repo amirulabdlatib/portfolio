@@ -1,24 +1,28 @@
 import Image, { type StaticImageData } from "next/image";
 import type { Project } from "@/types/content";
 
+// Shared by every kind of visual, so the NDA page and the screenshots are always the same size
+const THUMB_FRAME = "relative h-25 w-40 shrink-0 overflow-hidden rounded-md border border-border";
+const HERO_FRAME = "relative aspect-16/10 min-w-0 max-w-xl flex-[1_1_32.5rem] self-start overflow-hidden rounded-[0.625rem] border border-border";
+
 function Dots({ size }: { size: string }) {
     return [1, 2, 3].map((dot) => <span key={dot} className={`rounded-full bg-border ${size}`} />);
 }
 
 /** Text lines on the page: [y, x, width, redacted] */
 const LINES = [
-    [34, 12, 96, false],
-    [44, 12, 70, true],
-    [54, 12, 84, false],
-    [64, 12, 36, false],
-    [64, 54, 54, true],
-    [76, 12, 96, false],
-    [86, 12, 96, true],
-    [96, 12, 60, false],
-    [108, 12, 90, false],
-    [118, 12, 44, true],
-    [118, 62, 34, false],
-    [130, 12, 72, false],
+    [34, 12, 216, false],
+    [44, 12, 150, true],
+    [54, 12, 190, false],
+    [64, 12, 78, false],
+    [64, 96, 120, true],
+    [76, 12, 216, false],
+    [86, 12, 216, true],
+    [96, 12, 132, false],
+    [108, 12, 204, false],
+    [118, 12, 96, true],
+    [118, 114, 78, false],
+    [130, 12, 162, false],
 ] as const;
 
 /** A side project's screenshot, filling its (positioned) parent from the top. `sizes` is its rendered width. */
@@ -26,14 +30,14 @@ export function Screenshot({ image, sizes, alt = "" }: { image: StaticImageData;
     return <Image src={image} alt={alt} fill sizes={sizes} placeholder="blur" className="object-cover object-top" />;
 }
 
-/** A confidential page with redacted lines. Professional work is under NDA, so every pro project shows this instead of screenshots. Decorative. */
-function NdaPage({ className }: { className: string }) {
+/** A confidential page with redacted lines, filling its (positioned) parent from the top like a screenshot. Professional work is under NDA, so every pro project shows this instead of screenshots. Decorative. */
+function NdaPage() {
     return (
-        <svg aria-hidden="true" viewBox="0 0 120 150" className={`shrink-0 ${className}`}>
-            <rect x="0.5" y="0.5" width="119" height="149" rx="6" vectorEffect="non-scaling-stroke" className="fill-surface stroke-border" />
-            <rect x="12" y="13" width="56" height="7" rx="2" className="fill-text opacity-80" />
-            <rect x="82" y="11" width="26" height="12" rx="3" vectorEffect="non-scaling-stroke" className="fill-none stroke-accent" />
-            <text x="95" y="19.5" textAnchor="middle" className="fill-accent font-mono text-[7px]">
+        <svg aria-hidden="true" viewBox="0 0 240 150" preserveAspectRatio="xMidYMin slice" className="absolute inset-0 size-full bg-surface">
+            <rect x="12" y="13" width="84" height="7" rx="2" className="fill-text opacity-80" />
+            {/* Beside the title, clear of the modal's close button */}
+            <rect x="104" y="11" width="26" height="12" rx="3" vectorEffect="non-scaling-stroke" className="fill-none stroke-accent" />
+            <text x="117" y="19.5" textAnchor="middle" className="fill-accent font-mono text-[7px]">
                 NDA
             </text>
             {LINES.map(([y, x, width, redacted]) =>
@@ -43,13 +47,13 @@ function NdaPage({ className }: { className: string }) {
     );
 }
 
-/** The NDA page with a caption, for the featured project and the project modal */
-export function NdaVisual({ pageClassName }: { pageClassName: string }) {
+/** The NDA page with a caption along its bottom edge, for the featured project and the project modal */
+export function NdaVisual() {
     return (
-        <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-4">
-            <NdaPage className={pageClassName} />
-            <p className="font-mono text-[0.625rem] text-muted">NDA · client work, details kept private</p>
-        </div>
+        <>
+            <NdaPage />
+            <p className="absolute inset-x-0 bottom-0 border-border border-t bg-surface px-3 py-2 text-center font-mono text-[0.625rem] text-muted">NDA · client work, details kept private</p>
+        </>
     );
 }
 
@@ -57,15 +61,15 @@ export function NdaVisual({ pageClassName }: { pageClassName: string }) {
 export function ProjectThumb({ project }: { project: Project }) {
     if (project.category === "pro") {
         return (
-            <div aria-hidden="true" className="flex h-25 w-40 shrink-0 items-center justify-center">
-                <NdaPage className="h-full" />
+            <div aria-hidden="true" className={THUMB_FRAME}>
+                <NdaPage />
             </div>
         );
     }
 
     if (project.image) {
         return (
-            <div aria-hidden="true" className="relative h-25 w-40 shrink-0 overflow-hidden rounded-md border border-border bg-soft">
+            <div aria-hidden="true" className={`${THUMB_FRAME} bg-soft`}>
                 <Screenshot image={project.image} sizes="160px" />
             </div>
         );
@@ -87,15 +91,15 @@ export function ProjectThumb({ project }: { project: Project }) {
 export function ProjectHero({ project }: { project: Project }) {
     if (project.category === "pro") {
         return (
-            <div className="flex aspect-16/10 min-w-0 max-w-xl flex-[1_1_32.5rem] self-start">
-                <NdaVisual pageClassName="h-[min(11rem,60%)]" />
+            <div className={HERO_FRAME}>
+                <NdaVisual />
             </div>
         );
     }
 
     if (project.image) {
         return (
-            <div aria-hidden="true" className="relative aspect-16/10 min-w-0 max-w-xl flex-[1_1_32.5rem] self-start overflow-hidden rounded-[0.625rem] border border-border bg-soft">
+            <div aria-hidden="true" className={`${HERO_FRAME} bg-soft`}>
                 <Screenshot image={project.image} sizes="(width < 45rem) 100vw, 576px" />
             </div>
         );
