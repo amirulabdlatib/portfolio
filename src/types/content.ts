@@ -18,7 +18,7 @@ export type Project = {
           image?: StaticImageData;
       }
     | {
-          /** Under NDA: always shown with the NDA page illustration, never screenshots */
+          /** Under NDA: always shown with the redacted NDA screen illustration, never screenshots */
           category: "pro";
           /** Client's industry, shown in the tag (`Professional · Edtech`) */
           industry: string;
