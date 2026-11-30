@@ -212,6 +212,21 @@
         }
     }
 
+    /* Work "Load more" (section 7): work.tsx grows the list open, and the revealed rows fade in
+       as it opens, 70ms apart. With reduced motion the list doesn't grow and the rows only fade. */
+    .work-reveal {
+        transition: opacity var(--dur-base) --theme(--ease-out);
+        transition-delay: calc(80ms + var(--reveal-i, 0) * 70ms);
+
+        @starting-style {
+            opacity: 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition-delay: 0ms;
+        }
+    }
+
     .blueprint-grid {
         background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
         background-size: 40px 40px;

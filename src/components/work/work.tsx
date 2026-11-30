@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { type CSSProperties, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { projects } from "@/content/projects";
 import type { Project } from "@/types/content";
@@ -49,10 +49,25 @@ export function Work() {
     const remaining = Math.max(0, visible.length - 1 - shown);
 
     function loadMore() {
+        const list = listRef.current;
         const firstNew = shown + 1;
+        const from = list?.offsetHeight ?? 0;
         flushSync(() => setShown(shown + STEP));
+
+        // Grow the list from its old height to the new one, so the page doesn't jump (rows fade in via .work-reveal)
+        if (list && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            list.style.overflowY = "clip";
+            list.animate([{ height: `${from}px` }, { height: `${list.offsetHeight}px` }], {
+                duration: 420,
+                easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", // --ease-out
+            }).finished.then(
+                () => list.style.removeProperty("overflow-y"),
+                () => list.style.removeProperty("overflow-y"),
+            );
+        }
+
         // The button disappears with the last batch, so hand focus to the first project it revealed
-        if (remaining <= STEP) listRef.current?.children[firstNew]?.querySelector("button")?.focus();
+        if (remaining <= STEP) list?.children[firstNew]?.querySelector("button")?.focus();
     }
 
     return (
@@ -107,8 +122,16 @@ export function Work() {
                         );
                     }
 
+                    // Rows past the first batch animate in when "Load more" reveals them; --reveal-i staggers each batch
+                    const revealed = index > STEP;
+
                     return (
-                        <li key={project.name} hidden={index > shown} className="flex flex-wrap items-center gap-x-6 gap-y-4 border-border border-b py-5">
+                        <li
+                            key={project.name}
+                            hidden={index > shown}
+                            style={revealed ? ({ "--reveal-i": (index - 1) % STEP } as CSSProperties) : undefined}
+                            className={`flex flex-wrap items-center gap-x-6 gap-y-4 border-border border-b py-5 ${revealed ? "work-reveal" : ""}`}
+                        >
                             <span className="w-7 shrink-0 font-mono text-[0.8125rem] text-accent">{number}</span>
                             <ProjectThumb project={project} />
                             <div className="min-w-0 flex-[1_1_17.5rem]">
@@ -131,9 +154,12 @@ export function Work() {
                     <button
                         type="button"
                         onClick={loadMore}
-                        className="flex min-h-12 cursor-pointer flex-wrap items-center justify-center gap-x-2.5 rounded-lg border border-text px-6 font-medium font-mono text-label uppercase tracking-[0.06em]"
+                        className="group flex min-h-12 cursor-pointer flex-wrap items-center justify-center gap-x-2.5 rounded-lg border border-text px-6 font-medium font-mono text-label uppercase tracking-[0.06em] transition-[background-color,scale] duration-(--dur-fast) ease-out hover:bg-surface motion-safe:active:scale-97"
                     >
-                        Load more projects <span className="text-accent">· {remaining} more</span> <span aria-hidden="true">↓</span>
+                        Load more projects <span className="text-accent">· {remaining} more</span>{" "}
+                        <span aria-hidden="true" className="transition-transform duration-(--dur-fast) ease-out motion-safe:group-hover:translate-y-0.5">
+                            ↓
+                        </span>
                     </button>
                 </div>
             )}
