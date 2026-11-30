@@ -3,6 +3,7 @@
 import { type CSSProperties, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { projects } from "@/content/projects";
+import { animateHeight } from "@/lib/animate-height";
 import type { Project } from "@/types/content";
 import { SectionLabel } from "../section-label";
 import { ProjectModal } from "./project-modal";
@@ -17,24 +18,6 @@ const FILTERS = [
 
 /** Rows under the featured project at first, and added by each "Load more" */
 const STEP = 3;
-
-/** Animate the list from its old height to its current one, so the page doesn't jump. Skipped with reduced motion. */
-function animateHeight(list: HTMLElement, from: number, duration: number) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    // A quick second click starts from wherever the running animation had got to
-    for (const animation of list.getAnimations()) animation.cancel();
-    list.style.overflowY = "clip";
-    const animation = list.animate([{ height: `${from}px` }, { height: `${list.offsetHeight}px` }], {
-        duration,
-        easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", // --ease-out
-    });
-    // Only the latest animation clears the clip; a cancelled one would otherwise clear it mid-animation
-    animation.finished.then(
-        () => list.style.removeProperty("overflow-y"),
-        () => {},
-    );
-}
 
 function NameButton({ project, onOpen }: { project: Project; onOpen: (project: Project) => void }) {
     return (
@@ -101,7 +84,7 @@ export function Work() {
             setSwitched(true);
         });
         // The list's key changed, so read the ref again: it's a new <ol>, and its rows fade in via .work-swap
-        if (listRef.current) animateHeight(listRef.current, from, 420);
+        if (listRef.current) animateHeight(listRef.current, from);
     }
 
     function loadMore() {
@@ -110,8 +93,8 @@ export function Work() {
         const from = list?.offsetHeight ?? 0;
         flushSync(() => setShown(shown + STEP));
 
-        // Rows fade in via .work-reveal
-        if (list) animateHeight(list, from, 420);
+        // Rows fade in via .row-reveal
+        if (list) animateHeight(list, from);
 
         // The button disappears with the last batch, so hand focus to the first project it revealed
         if (remaining <= STEP) list?.children[firstNew]?.querySelector("button")?.focus();
@@ -179,7 +162,7 @@ export function Work() {
                             key={project.name}
                             hidden={index > shown}
                             style={{ "--reveal-i": revealed ? (index - 1) % STEP : index } as CSSProperties}
-                            className={`flex flex-wrap items-center gap-x-6 gap-y-4 border-border border-b py-5 ${revealed ? "work-reveal" : swap}`}
+                            className={`flex flex-wrap items-center gap-x-6 gap-y-4 border-border border-b py-5 ${revealed ? "row-reveal" : swap}`}
                         >
                             <span className="w-7 shrink-0 font-mono text-[0.8125rem] text-accent">{number}</span>
                             <ProjectThumb project={project} />

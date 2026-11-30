@@ -212,9 +212,10 @@
         }
     }
 
-    /* Work "Load more" (section 7): work.tsx grows the list open, and the revealed rows fade in
-       as it opens, 70ms apart. With reduced motion the list doesn't grow and the rows only fade. */
-    .work-reveal {
+    /* Work "Load more" and Certifications "Show all" (sections 6.5 and 7): the component grows the
+       list open, and the revealed rows fade in as it opens, 70ms apart (--reveal-i).
+       With reduced motion the list doesn't grow and the rows only fade. */
+    .row-reveal {
         transition: opacity var(--dur-base) --theme(--ease-out);
         transition-delay: calc(80ms + var(--reveal-i, 0) * 70ms);
 
