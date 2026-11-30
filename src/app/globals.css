@@ -86,6 +86,73 @@
     --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
     --ease-in: cubic-bezier(0.4, 0, 1, 1);
 
+    /* Loading screen bars (ProgressBars with `cycling`): three steps of 600ms, each a 300ms move into place
+       and a hold. A bar's keyframes start when it becomes the long one; the negative delays set the bars
+       600ms apart. 0.4286 (12/28) narrows a 28px bar to 12px; offsets match the hero's bars. */
+    --animate-load-bar-1: load-bar-1 1.8s var(--ease-out) infinite;
+    --animate-load-bar-2: load-bar-2 1.8s var(--ease-out) -1.2s infinite;
+    --animate-load-bar-3: load-bar-3 1.8s var(--ease-out) -0.6s infinite;
+    --animate-load-accent-1: load-accent 1.8s var(--ease-out) infinite;
+    --animate-load-accent-2: load-accent 1.8s var(--ease-out) -1.2s infinite;
+    --animate-load-accent-3: load-accent 1.8s var(--ease-out) -0.6s infinite;
+
+    @keyframes load-bar-1 {
+        0%,
+        50%,
+        100% {
+            scale: 0.4286 1;
+        }
+        16.667%,
+        33.333% {
+            scale: 1;
+        }
+    }
+
+    @keyframes load-bar-2 {
+        0%,
+        83.333%,
+        100% {
+            translate: 34px 0;
+            scale: 0.4286 1;
+        }
+        16.667%,
+        33.333% {
+            translate: 18px 0;
+            scale: 1;
+        }
+        50%,
+        66.667% {
+            translate: 18px 0;
+            scale: 0.4286 1;
+        }
+    }
+
+    @keyframes load-bar-3 {
+        0%,
+        50%,
+        100% {
+            translate: 52px 0;
+            scale: 0.4286 1;
+        }
+        16.667%,
+        33.333% {
+            translate: 36px 0;
+            scale: 1;
+        }
+    }
+
+    @keyframes load-accent {
+        0%,
+        50%,
+        100% {
+            opacity: 0;
+        }
+        16.667%,
+        33.333% {
+            opacity: 1;
+        }
+    }
+
     /* Type scale (section 3), in rem so it follows the user's font size */
     --text-hero: clamp(2.75rem, 6vw, 5rem);
     --text-hero--line-height: 0.98;
