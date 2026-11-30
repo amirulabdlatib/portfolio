@@ -1,3 +1,6 @@
+import expenso from "@/assets/projects/expenso.png";
+import splitlah from "@/assets/projects/splitlah.png";
+import tadabbur from "@/assets/projects/tadabbur.png";
 import type { Project } from "@/types/content";
 
 // Shown in this order; the first one in the current filter is featured.
@@ -24,6 +27,7 @@ export const projects: Project[] = [
         name: "Splitlah",
         category: "side",
         domain: "splitlah",
+        image: splitlah,
         purpose: "Settle shared bills without chasing friends for payment.",
         description: "Split bills with friends and track who has paid.",
         stack: ["Laravel", "Next.js", "TypeScript", "SQL"],
@@ -48,22 +52,16 @@ export const projects: Project[] = [
         name: "Expenso",
         category: "side",
         domain: "expenso",
+        image: expenso,
         purpose: "Help people see where their money goes each month.",
         description: "Personal finance tracker for everyday spending.",
         stack: ["Laravel", "Nuxt.js", "Vue.js", "SQL"],
     },
     {
-        name: "SukarelawanMY",
-        category: "side",
-        domain: "sukarelawan.my",
-        purpose: "Make it easy for Malaysians to find and join volunteering events.",
-        description: "Event volunteering platform connecting Malaysians with causes near them.",
-        stack: ["Laravel", "Next.js", "TypeScript", "SQL"],
-    },
-    {
         name: "Tadabbur App",
         category: "side",
         domain: "tadabbur",
+        image: tadabbur,
         purpose: "Make it easier to read and reflect on the Quran every day.",
         description: "Quran reflection app built on the Quran Foundation API.",
         stack: ["Next.js", "React", "JavaScript"],
