@@ -29,7 +29,7 @@ export function ProjectThumb({ project }: { project: Project }) {
 /** Large 16:10 placeholder for the featured project */
 export function ProjectHero({ project }: { project: Project }) {
     return (
-        <div className="flex aspect-16/10 min-h-0 min-w-0 flex-[1_1_32.5rem] self-start overflow-hidden rounded-[0.625rem] border border-border bg-soft p-6">
+        <div className="flex aspect-16/10 min-h-0 min-w-0 max-w-xl flex-[1_1_32.5rem] self-start overflow-hidden rounded-[0.625rem] border border-border bg-soft p-6">
             {project.category === "side" ? (
                 <div aria-hidden="true" className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-border bg-surface">
                     <div className="flex items-center gap-1.5 border-border border-b px-2.5 py-1.5">

@@ -91,7 +91,7 @@ export function Work() {
                         return (
                             <li key={project.name} className="flex flex-wrap gap-x-10 gap-y-8 border-text border-b py-8">
                                 <ProjectHero project={project} />
-                                <div className="flex min-w-0 flex-[1_1_21.25rem] flex-col items-start gap-4">
+                                <div className="flex min-w-0 max-w-2xl flex-[1_1_21.25rem] flex-col items-start gap-4">
                                     <p className="flex flex-wrap gap-x-3.5 gap-y-1.5 font-mono text-label uppercase tracking-[0.06em]">
                                         <span className="text-accent">{number} · Featured</span>
                                         <span className="text-muted">{projectTag(project)}</span>
