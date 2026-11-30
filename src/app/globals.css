@@ -192,6 +192,13 @@
     }
 }
 
+/* Theme switch (section 8): no cross-fade; theme-toggle.tsx grows the new snapshot out of the toggle */
+:root.theme-switching::view-transition-old(root),
+:root.theme-switching::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
 @keyframes enter {
     from {
         opacity: 0;
