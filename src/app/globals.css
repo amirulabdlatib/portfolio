@@ -227,6 +227,26 @@
         }
     }
 
+    /* Work filter switch (section 7): work.tsx resizes the list, and the new rows rise 8px into place
+       as they fade in, 50ms apart (featured first). With reduced motion they fade only, all at once. */
+    .work-swap {
+        --swap-shift: 8px;
+        transition:
+            opacity var(--dur-base) --theme(--ease-out),
+            translate var(--dur-base) --theme(--ease-out);
+        transition-delay: calc(var(--reveal-i, 0) * 50ms);
+
+        @starting-style {
+            opacity: 0;
+            translate: 0 var(--swap-shift);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            --swap-shift: 0px;
+            transition-delay: 0ms;
+        }
+    }
+
     .blueprint-grid {
         background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
         background-size: 40px 40px;

@@ -10,13 +10,31 @@ import { projectTag } from "./project-tag";
 import { ProjectHero, ProjectThumb } from "./project-visual";
 
 const FILTERS = [
-    { id: "all", label: "All" },
-    { id: "pro", label: "Professional" },
-    { id: "side", label: "Side projects" },
+    { id: "all", label: "All", noun: "" },
+    { id: "pro", label: "Professional", noun: "professional " },
+    { id: "side", label: "Side projects", noun: "side " },
 ] as const;
 
 /** Rows under the featured project at first, and added by each "Load more" */
 const STEP = 3;
+
+/** Animate the list from its old height to its current one, so the page doesn't jump. Skipped with reduced motion. */
+function animateHeight(list: HTMLElement, from: number, duration: number) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // A quick second click starts from wherever the running animation had got to
+    for (const animation of list.getAnimations()) animation.cancel();
+    list.style.overflowY = "clip";
+    const animation = list.animate([{ height: `${from}px` }, { height: `${list.offsetHeight}px` }], {
+        duration,
+        easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", // --ease-out
+    });
+    // Only the latest animation clears the clip; a cancelled one would otherwise clear it mid-animation
+    animation.finished.then(
+        () => list.style.removeProperty("overflow-y"),
+        () => {},
+    );
+}
 
 function NameButton({ project, onOpen }: { project: Project; onOpen: (project: Project) => void }) {
     return (
@@ -43,10 +61,48 @@ export function Work() {
     const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("all");
     const [shown, setShown] = useState(STEP);
     const [active, setActive] = useState<Project | null>(null);
+    /** Set after the first filter switch, so rows fade in on a switch but not on page load */
+    const [switched, setSwitched] = useState(false);
+    /** The filter clicked while the old rows fade out; the tabs show it straight away */
+    const [pending, setPending] = useState<typeof filter | null>(null);
     const listRef = useRef<HTMLOListElement>(null);
+    /** Counts clicks, so only the latest one swaps the list when its fade-out ends */
+    const switchRef = useRef(0);
 
     const visible = projects.filter((project) => filter === "all" || project.category === filter);
     const remaining = Math.max(0, visible.length - 1 - shown);
+    const noun = FILTERS.find(({ id }) => id === filter)?.noun;
+
+    async function changeFilter(id: typeof filter) {
+        if (id === (pending ?? filter)) return;
+        const token = ++switchRef.current;
+        setPending(id);
+
+        // Fade the old rows out first (opacity only, so it runs with reduced motion too)
+        const rows = [...(listRef.current?.children ?? [])].filter((row) => !(row as HTMLElement).hidden);
+        await Promise.allSettled(rows.map((row) => row.animate([{ opacity: 0 }], { duration: 120, easing: "cubic-bezier(0.4, 0, 1, 1)", fill: "forwards" }).finished)); // --ease-in
+        if (token !== switchRef.current) return; // A later click took over
+
+        // Clicked back to the filter already shown: the list stays, so fade its rows back in
+        if (id === filter) {
+            setPending(null);
+            for (const row of rows) {
+                for (const animation of row.getAnimations()) animation.cancel();
+                row.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" }); // --dur-fast, --ease-out
+            }
+            return;
+        }
+
+        const from = listRef.current?.offsetHeight ?? 0;
+        flushSync(() => {
+            setFilter(id);
+            setPending(null);
+            setShown(STEP);
+            setSwitched(true);
+        });
+        // The list's key changed, so read the ref again: it's a new <ol>, and its rows fade in via .work-swap
+        if (listRef.current) animateHeight(listRef.current, from, 420);
+    }
 
     function loadMore() {
         const list = listRef.current;
@@ -54,17 +110,8 @@ export function Work() {
         const from = list?.offsetHeight ?? 0;
         flushSync(() => setShown(shown + STEP));
 
-        // Grow the list from its old height to the new one, so the page doesn't jump (rows fade in via .work-reveal)
-        if (list && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            list.style.overflowY = "clip";
-            list.animate([{ height: `${from}px` }, { height: `${list.offsetHeight}px` }], {
-                duration: 420,
-                easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", // --ease-out
-            }).finished.then(
-                () => list.style.removeProperty("overflow-y"),
-                () => list.style.removeProperty("overflow-y"),
-            );
-        }
+        // Rows fade in via .work-reveal
+        if (list) animateHeight(list, from, 420);
 
         // The button disappears with the last batch, so hand focus to the first project it revealed
         if (remaining <= STEP) list?.children[firstNew]?.querySelector("button")?.focus();
@@ -84,11 +131,8 @@ export function Work() {
                         <button
                             key={id}
                             type="button"
-                            aria-pressed={filter === id}
-                            onClick={() => {
-                                setFilter(id);
-                                setShown(STEP);
-                            }}
+                            aria-pressed={(pending ?? filter) === id}
+                            onClick={() => changeFilter(id)}
                             className="min-h-11 min-w-11 cursor-pointer font-medium font-mono text-label text-muted uppercase tracking-[0.06em] transition-colors hover:text-text aria-pressed:text-text aria-pressed:shadow-[inset_0_-2px_0_var(--accent)] forced-colors:aria-pressed:underline"
                         >
                             {label}
@@ -97,14 +141,18 @@ export function Work() {
                 </fieldset>
             </div>
 
+            {/* Stays in the page so screen readers pick up the change; empty until the first switch */}
+            <output className="sr-only">{switched && `Showing ${visible.length} ${noun}project${visible.length === 1 ? "" : "s"}`}</output>
+
             {/* Every project in the filter is in the page; the ones past the limit are only hidden */}
-            <ol ref={listRef} className="border-text border-t">
+            <ol key={filter} ref={listRef} className="border-text border-t">
                 {visible.map((project, index) => {
                     const number = String(index + 1).padStart(2, "0");
+                    const swap = switched ? "work-swap" : "";
 
                     if (index === 0) {
                         return (
-                            <li key={project.name} className="flex flex-wrap gap-x-10 gap-y-8 border-text border-b py-8">
+                            <li key={project.name} className={`flex flex-wrap gap-x-10 gap-y-8 border-text border-b py-8 ${swap}`}>
                                 <ProjectHero project={project} />
                                 <div className="flex min-w-0 max-w-2xl flex-[1_1_21.25rem] flex-col items-start gap-4">
                                     <p className="flex flex-wrap gap-x-3.5 gap-y-1.5 font-mono text-label uppercase tracking-[0.06em]">
@@ -122,15 +170,16 @@ export function Work() {
                         );
                     }
 
-                    // Rows past the first batch animate in when "Load more" reveals them; --reveal-i staggers each batch
+                    // Rows past the first batch animate in when "Load more" reveals them; --reveal-i staggers each batch.
+                    // The first batch only animates after a filter switch, staggered after the featured project.
                     const revealed = index > STEP;
 
                     return (
                         <li
                             key={project.name}
                             hidden={index > shown}
-                            style={revealed ? ({ "--reveal-i": (index - 1) % STEP } as CSSProperties) : undefined}
-                            className={`flex flex-wrap items-center gap-x-6 gap-y-4 border-border border-b py-5 ${revealed ? "work-reveal" : ""}`}
+                            style={{ "--reveal-i": revealed ? (index - 1) % STEP : index } as CSSProperties}
+                            className={`flex flex-wrap items-center gap-x-6 gap-y-4 border-border border-b py-5 ${revealed ? "work-reveal" : swap}`}
                         >
                             <span className="w-7 shrink-0 font-mono text-[0.8125rem] text-accent">{number}</span>
                             <ProjectThumb project={project} />
