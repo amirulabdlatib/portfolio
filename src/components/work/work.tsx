@@ -128,7 +128,11 @@ export function Work() {
 
             {remaining > 0 && (
                 <div className="flex justify-center pt-8">
-                    <button type="button" onClick={loadMore} className="flex min-h-12 cursor-pointer flex-wrap items-center justify-center gap-x-2.5 rounded-lg border border-text px-6 font-medium font-mono text-label uppercase tracking-[0.06em]">
+                    <button
+                        type="button"
+                        onClick={loadMore}
+                        className="flex min-h-12 cursor-pointer flex-wrap items-center justify-center gap-x-2.5 rounded-lg border border-text px-6 font-medium font-mono text-label uppercase tracking-[0.06em]"
+                    >
                         Load more projects <span className="text-accent">· {remaining} more</span> <span aria-hidden="true">↓</span>
                     </button>
                 </div>

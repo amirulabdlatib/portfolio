@@ -12,7 +12,9 @@
     "formatter": {
         "enabled": true,
         "indentStyle": "space",
-        "indentWidth": 2
+        "indentWidth": 4,
+        "lineWidth": 240,
+        "lineEnding": "auto"
     },
     "css": {
         "parser": {
