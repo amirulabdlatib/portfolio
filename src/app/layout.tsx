@@ -60,7 +60,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
         // next-themes sets the theme class on <html> before React hydrates
-        <html lang="en" className={`${inter.variable} ${interTight.variable} ${jetBrainsMono.variable} antialiased`} suppressHydrationWarning>
+        <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${interTight.variable} ${jetBrainsMono.variable} antialiased`} suppressHydrationWarning>
             <body className="flex min-h-dvh flex-col">
                 <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
                     {children}
