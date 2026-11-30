@@ -8,8 +8,10 @@ import { Stats } from "@/components/stats";
 import { Toolbox } from "@/components/toolbox";
 import { Work } from "@/components/work/work";
 
-// Re-render at most once a day, so the footer year rolls over without a new deploy
+// Re-render at most once a day, so the footer year and years of experience roll over without a new deploy
 export const revalidate = 86400;
+
+const CAREER_START_YEAR = 2024;
 
 export default function Home() {
     return (
@@ -17,7 +19,7 @@ export default function Home() {
             <Navbar />
             <main id="main" tabIndex={-1} className="outline-none">
                 <Hero />
-                <Stats />
+                <Stats years={new Date().getFullYear() - CAREER_START_YEAR} />
                 <About />
                 <Certifications />
                 <Work />
