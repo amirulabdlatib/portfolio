@@ -3,7 +3,7 @@ import type { Project } from "@/types/content";
 
 // Shared by every kind of visual, so the NDA screen and the screenshots are always the same size
 const THUMB_FRAME = "relative h-25 w-40 shrink-0 overflow-hidden rounded-md border border-border";
-const HERO_FRAME = "relative aspect-16/10 min-w-0 max-w-xl flex-[1_1_32.5rem] self-start overflow-hidden rounded-[0.625rem] border border-border";
+const HERO_FRAME = "relative aspect-16/10 min-w-0 max-w-sm flex-[1_1_24rem] self-start overflow-hidden rounded-[0.625rem] border border-border";
 
 function Dots({ size }: { size: string }) {
     return [1, 2, 3].map((dot) => <span key={dot} className={`rounded-full bg-border ${size}`} />);
@@ -147,13 +147,13 @@ export function ProjectHero({ project }: { project: Project }) {
     if (project.image) {
         return (
             <div aria-hidden="true" className={`${HERO_FRAME} bg-soft`}>
-                <Screenshot image={project.image} sizes="(width < 45rem) 100vw, 576px" />
+                <Screenshot image={project.image} sizes="(width < 45rem) 100vw, 384px" />
             </div>
         );
     }
 
     return (
-        <div aria-hidden="true" className="flex aspect-16/10 min-h-0 min-w-0 max-w-xl flex-[1_1_32.5rem] self-start overflow-hidden rounded-[0.625rem] border border-border bg-soft p-6">
+        <div aria-hidden="true" className="flex aspect-16/10 min-h-0 min-w-0 max-w-sm flex-[1_1_24rem] self-start overflow-hidden rounded-[0.625rem] border border-border bg-soft p-6">
             <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-border bg-surface">
                 <div className="flex items-center gap-1.5 border-border border-b px-2.5 py-1.5">
                     <Dots size="size-1.5" />
