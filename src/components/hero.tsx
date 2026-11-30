@@ -15,6 +15,16 @@ const PHRASE_IN = "transition-[opacity,translate] duration-200 ease-out motion-s
 const PHRASE_OUT = "opacity-0 transition-[opacity,translate] duration-200 ease-in motion-safe:-translate-y-2.5";
 const PHRASE_WAITING = "opacity-0 motion-safe:translate-y-3.5";
 
+// Progress bars: inactive 12px, active 28px, 6px apart, so the track is 28 + 12 + 12 + 6 + 6 = 64px
+const BAR_SHORT = 12;
+const BAR_LONG = 28;
+const BAR_GAP = 6;
+
+/** Left edge of bar `i` when bar `active` is the long one. */
+function barOffset(i: number, active: number) {
+    return i * (BAR_SHORT + BAR_GAP) + (active < i ? BAR_LONG - BAR_SHORT : 0);
+}
+
 const BUTTON = "inline-flex min-h-12 items-center gap-2 rounded-lg border px-6 font-semibold transition-opacity hover:opacity-85";
 
 /** Phrase index that advances on a timer while the tab is visible. */
@@ -66,9 +76,17 @@ export function Hero() {
                         })}
                     </h1>
 
-                    <div aria-hidden="true" className="enter mt-5 flex gap-1.5 [--enter-delay:240ms] [--enter-duration:320ms]">
+                    {/* Each bar is a 28px pill that moves with translate and shrinks with scale, and the accent fades in on a layer
+                        above it, so only transform and opacity animate (width and background-color can't run on the compositor) */}
+                    <div aria-hidden="true" className="enter relative mt-5 h-1 w-16 [--enter-delay:240ms] [--enter-duration:320ms]">
                         {PHRASES.map(({ tail }, i) => (
-                            <span key={tail} className={`h-1 rounded-full transition-[width,background-color] duration-300 ease-out ${i === index ? "w-7 bg-accent" : "w-3 bg-border"}`} />
+                            <span
+                                key={tail}
+                                className="absolute inset-y-0 left-0 w-7 origin-left overflow-hidden rounded-full bg-border ease-out motion-safe:transition-[translate,scale] motion-safe:duration-300"
+                                style={{ translate: `${barOffset(i, index)}px 0`, scale: i === index ? "1" : `${BAR_SHORT / BAR_LONG} 1` }}
+                            >
+                                <span className={`block size-full bg-accent transition-opacity duration-300 ease-out ${i === index ? "" : "opacity-0"}`} />
+                            </span>
                         ))}
                     </div>
 
