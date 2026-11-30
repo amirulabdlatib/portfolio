@@ -4,8 +4,7 @@ import { SectionLabel } from "./section-label";
 const BUTTON = "inline-flex min-h-14 items-center gap-2.5 rounded-lg border px-7 font-semibold transition-opacity hover:opacity-85";
 
 export function Contact() {
-    // wa.me accepts digits only
-    const whatsapp = contact.whatsapp.replace(/\D/g, "");
+    const emailHref = contact.email ? `mailto:${contact.email}?subject=${encodeURIComponent(contact.emailSubject)}` : "#contact";
 
     return (
         // The accent focus ring is too dim on the ink background, so this block uses the highlight colour
@@ -18,11 +17,11 @@ export function Contact() {
 
             {/* shortcut: a button without its value only points back here; fill contact.ts before publishing */}
             <div className="flex flex-wrap gap-3">
-                <a href={contact.email ? `mailto:${contact.email}` : "#contact"} className={`${BUTTON} border-ink-btn-bg bg-ink-btn-bg text-ink-btn-fg`}>
+                <a href={emailHref} className={`${BUTTON} border-ink-btn-bg bg-ink-btn-bg text-ink-btn-fg`}>
                     Send me a message <span aria-hidden="true">→</span>
                 </a>
-                <a href={whatsapp ? `https://wa.me/${whatsapp}` : "#contact"} target={whatsapp ? "_blank" : undefined} rel="noopener noreferrer" className={`${BUTTON} border-ink-line`}>
-                    Chat on WhatsApp {whatsapp && <span className="sr-only">(opens in a new tab)</span>}
+                <a href={contact.whatsapp || "#contact"} target={contact.whatsapp ? "_blank" : undefined} rel="noopener noreferrer" className={`${BUTTON} border-ink-line`}>
+                    Chat on WhatsApp {contact.whatsapp && <span className="sr-only">(opens in a new tab)</span>}
                 </a>
             </div>
 

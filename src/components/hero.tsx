@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { contact } from "@/content/contact";
 import { CodeCard } from "./code-card";
 import { ProgressBars } from "./progress-bars";
 
@@ -95,8 +96,10 @@ export function Hero() {
                     <p className="enter mt-8 max-w-[33.75rem] text-muted text-xl [--enter-delay:200ms] [--enter-y:12px]">Software solutions built around your business, so you don't have to worry about the tech.</p>
 
                     <div className="enter mt-8 flex flex-wrap gap-3 [--enter-delay:280ms] [--enter-y:12px]">
-                        <a href="#contact" className={`${BUTTON} border-accent bg-accent text-on-accent`}>
-                            Get in touch <span aria-hidden="true">→</span>
+                        {/* Opens the WhatsApp chat; scrolls to Contact instead while no number is set */}
+                        <a href={contact.whatsapp || "#contact"} target={contact.whatsapp ? "_blank" : undefined} rel="noopener noreferrer" className={`${BUTTON} border-accent bg-accent text-on-accent`}>
+                            Get in touch <span aria-hidden="true">{contact.whatsapp ? "↗" : "→"}</span>
+                            {contact.whatsapp && <span className="sr-only">(opens WhatsApp in a new tab)</span>}
                         </a>
                         <a href="#work" className={`${BUTTON} border-text`}>
                             View projects
