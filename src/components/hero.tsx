@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CodeCard } from "./code-card";
 import { ProgressBars } from "./progress-bars";
 
@@ -40,14 +40,37 @@ function useRotation() {
     return index;
 }
 
+/** Moves the hero spotlight (`.hero-spotlight` in globals.css) to the mouse. */
+function useSpotlight() {
+    const ref = useRef<HTMLElement>(null);
+
+    useEffect(() => {
+        const section = ref.current;
+        if (!section) return;
+        const onMove = (event: PointerEvent) => {
+            if (event.pointerType !== "mouse") return;
+            // Read each time: the section's position changes as the page scrolls
+            const rect = section.getBoundingClientRect();
+            section.style.setProperty("--pointer-x", `${event.clientX - rect.left}px`);
+            section.style.setProperty("--pointer-y", `${event.clientY - rect.top}px`);
+        };
+        section.addEventListener("pointermove", onMove);
+        return () => section.removeEventListener("pointermove", onMove);
+    }, []);
+
+    return ref;
+}
+
 export function Hero() {
     const index = useRotation();
     const previous = (index + PHRASES.length - 1) % PHRASES.length;
+    const spotlight = useSpotlight();
 
     return (
         // Fills the first screen (minus the 56px navbar) on landscape screens only; on tall portrait tablets it would leave a big gap
-        <section className="@container relative isolate px-6 py-14 desktop:landscape:flex desktop:landscape:min-h-[calc(100dvh-3.5rem)] desktop:landscape:flex-col desktop:landscape:justify-center">
+        <section ref={spotlight} className="@container relative isolate px-6 py-14 desktop:landscape:flex desktop:landscape:min-h-[calc(100dvh-3.5rem)] desktop:landscape:flex-col desktop:landscape:justify-center">
             <div aria-hidden="true" className="blueprint-grid enter absolute inset-0 -z-10 [--enter-duration:800ms]" />
+            <div aria-hidden="true" className="hero-spotlight absolute inset-0 -z-10" />
 
             {/* The grid spans the screen; the content stops at 1280px so the columns stay close.
                 Below 988px (35rem + 3rem gap + 23.75rem) the columns stack, so the content narrows to the card's 576px and centres. */}

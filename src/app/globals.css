@@ -405,6 +405,36 @@
         background-size: 40px 40px;
         mask-image: radial-gradient(ellipse at 30% 40%, black 20%, transparent 70%);
     }
+
+    /* Hero spotlight (section 6.2): a brighter copy of the blueprint grid, shown only in a circle
+       around the mouse. hero.tsx sets --pointer-x/y on the section; the circle grows in on hover. */
+    .hero-spotlight {
+        background-color: color-mix(in oklab, var(--accent) 5%, transparent);
+        background-image: linear-gradient(to right, color-mix(in oklab, var(--accent) 32%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--accent) 32%, transparent) 1px, transparent 1px);
+        background-size: 40px 40px;
+        mask-image: radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), black, transparent var(--spotlight-size, 0px));
+        mask-repeat: no-repeat;
+        pointer-events: none;
+        transition: --spotlight-size var(--dur-base) --theme(--ease-out);
+
+        /* Mouse only: touch would leave a stuck spotlight where the finger lifted */
+        @media (hover: hover) and (pointer: fine) {
+            :hover > & {
+                --spotlight-size: 240px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+}
+
+/* Registered so the spotlight's size can transition (it sits inside a gradient) */
+@property --spotlight-size {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
 }
 
 /* Theme switch (section 8): no cross-fade; theme-toggle.tsx grows the new snapshot out of the toggle */
