@@ -43,7 +43,7 @@ export const metadata: Metadata = {
         siteName: "amirul.app",
         title,
         description,
-        images: [{ url: "/og/og-image-light-mode.png", width: 1200, height: 630, alt: "Think like an architect. Build like an engineer. Ship with AI." }],
+        images: [{ url: "/og/og-image-dark-mode.png", width: 1200, height: 630, alt: "Think like an architect. Build like an engineer. Ship with AI." }],
     },
     twitter: { card: "summary_large_image" },
     robots: { index: true, follow: true },
