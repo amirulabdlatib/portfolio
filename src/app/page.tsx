@@ -1,10 +1,15 @@
 import { About } from "@/components/about";
 import { Certifications } from "@/components/certifications";
+import { Contact } from "@/components/contact";
+import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
 import { Navbar } from "@/components/navbar";
 import { Stats } from "@/components/stats";
 import { Toolbox } from "@/components/toolbox";
 import { Work } from "@/components/work/work";
+
+// Re-render at most once a day, so the footer year rolls over without a new deploy
+export const revalidate = 86400;
 
 export default function Home() {
     return (
@@ -17,11 +22,9 @@ export default function Home() {
                 <Certifications />
                 <Work />
                 <Toolbox />
-                {/* Placeholder so the Contact links have somewhere to go; replace with the real section */}
-                <section id="contact" className="min-h-dvh px-6 py-14">
-                    <h2 className="font-mono text-label text-accent uppercase">04 — Contact</h2>
-                </section>
+                <Contact />
             </main>
+            <Footer />
         </>
     );
 }
