@@ -212,6 +212,51 @@
         }
     }
 
+    /* Project modal (section 6.6): rises 12px and settles from 98% as it fades in, over a fading
+       backdrop. On close, project-modal.tsx sets data-closing and waits for this exit before it
+       closes and unmounts the dialog, so it works without display/overlay transitions.
+       With reduced motion it fades only. */
+    .project-modal {
+        --modal-shift: 12px;
+        --modal-scale: 0.98;
+        transition-property: opacity, translate, scale;
+        transition-duration: var(--dur-base);
+        transition-timing-function: --theme(--ease-out);
+
+        @starting-style {
+            opacity: 0;
+            translate: 0 var(--modal-shift);
+            scale: var(--modal-scale);
+        }
+
+        &::backdrop {
+            transition: opacity var(--dur-base) --theme(--ease-out);
+
+            @starting-style {
+                opacity: 0;
+            }
+        }
+
+        &[data-closing] {
+            opacity: 0;
+            translate: 0 var(--modal-shift);
+            scale: var(--modal-scale);
+            transition-duration: var(--dur-fast);
+            transition-timing-function: --theme(--ease-in);
+
+            &::backdrop {
+                opacity: 0;
+                transition-duration: var(--dur-fast);
+                transition-timing-function: --theme(--ease-in);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            --modal-shift: 0px;
+            --modal-scale: 1;
+        }
+    }
+
     /* Work "Load more" and Certifications "Show all" (sections 6.5 and 7): the component grows the
        list open, and the revealed rows fade in as it opens, 70ms apart (--reveal-i).
        With reduced motion the list doesn't grow and the rows only fade. */

@@ -16,8 +16,20 @@ function isOutside({ clientX, clientY, currentTarget }: PointerEvent<HTMLDialogE
 export function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const pressedOutside = useRef(false);
+    const closing = useRef(false);
 
     useEffect(() => dialogRef.current?.showModal(), []);
+
+    /** Plays the exit (`.project-modal[data-closing]` in globals.css), then closes, which unmounts. */
+    async function requestClose() {
+        const dialog = dialogRef.current;
+        if (!dialog || closing.current) return;
+        closing.current = true;
+        dialog.dataset.closing = "";
+        const animations = dialog.getAnimations({ subtree: true });
+        await Promise.race([Promise.allSettled(animations.map((animation) => animation.finished)), new Promise((resolve) => setTimeout(resolve, 1000))]);
+        dialog.close();
+    }
 
     return (
         <dialog
@@ -26,24 +38,27 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
             {...{ closedby: "any" }}
             aria-labelledby="project-modal-title"
             onClose={onClose}
+            // Esc and backdrop clicks: animate out instead of closing at once
+            onCancel={(event) => {
+                event.preventDefault();
+                requestClose();
+            }}
             onPointerDown={(event) => {
                 pressedOutside.current = isOutside(event);
             }}
             onPointerUp={(event) => {
                 // Fallback for browsers without `closedby` (Safari)
                 if ("closedBy" in HTMLDialogElement.prototype) return;
-                if (pressedOutside.current && isOutside(event)) event.currentTarget.close();
+                if (pressedOutside.current && isOutside(event)) requestClose();
             }}
-            className="m-auto max-h-[88dvh] w-[calc(100%-2.5rem)] max-w-160 overflow-y-auto overscroll-contain rounded-2xl border border-border bg-surface text-text shadow-[0_24px_64px_rgb(0_0_0/0.25)] backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-[rgb(9_9_11/0.6)] backdrop:backdrop-blur-xs"
+            className="project-modal m-auto max-h-[88dvh] w-[calc(100%-2.5rem)] max-w-160 overflow-y-auto overscroll-contain rounded-2xl border border-border bg-surface text-text shadow-[0_24px_64px_rgb(0_0_0/0.25)] backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-[rgb(9_9_11/0.6)] backdrop:backdrop-blur-xs"
         >
             {/* Grows past 16:7 if the NDA page needs it */}
             <div className="relative flex aspect-16/7 items-center justify-center border-border border-b bg-soft p-6">
                 {project.category === "side" ? <p className="font-mono text-muted text-xs">screenshot placeholder</p> : <NdaVisual pageClassName="h-28 desktop:h-40" />}
-                <form method="dialog" className="absolute top-3 right-3">
-                    <button type="submit" aria-label="Close project details" className="grid size-11 cursor-pointer place-items-center rounded-full border border-border bg-surface">
-                        <span aria-hidden="true">✕</span>
-                    </button>
-                </form>
+                <button type="button" onClick={requestClose} aria-label="Close project details" className="absolute top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full border border-border bg-surface">
+                    <span aria-hidden="true">✕</span>
+                </button>
             </div>
 
             <div className="flex flex-col gap-5 p-7">
@@ -73,19 +88,14 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
                     ))}
                 </ul>
 
-                <div className="flex flex-wrap gap-3 pt-1">
-                    {project.category === "side" && project.url && (
+                {project.category === "side" && project.url && (
+                    <div className="flex flex-wrap gap-3 pt-1">
                         <a href={project.url} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-1.5 rounded-lg bg-accent px-5 font-semibold text-on-accent">
                             Visit live site <span aria-hidden="true">↗</span>
                             <span className="sr-only">(opens in a new tab)</span>
                         </a>
-                    )}
-                    <form method="dialog">
-                        <button type="submit" className="min-h-11 cursor-pointer rounded-lg border border-border px-5 font-semibold">
-                            Close
-                        </button>
-                    </form>
-                </div>
+                    </div>
+                )}
             </div>
         </dialog>
     );
