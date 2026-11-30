@@ -4,7 +4,50 @@ function Dots({ size }: { size: string }) {
     return [1, 2, 3].map((dot) => <span key={dot} className={`rounded-full bg-border ${size}`} />);
 }
 
-/** Small placeholder beside a list row, until there are screenshots. Decorative. */
+/** Text lines on the page: [y, x, width, redacted] */
+const LINES = [
+    [34, 12, 96, false],
+    [44, 12, 70, true],
+    [54, 12, 84, false],
+    [64, 12, 36, false],
+    [64, 54, 54, true],
+    [76, 12, 96, false],
+    [86, 12, 96, true],
+    [96, 12, 60, false],
+    [108, 12, 90, false],
+    [118, 12, 44, true],
+    [118, 62, 34, false],
+    [130, 12, 72, false],
+] as const;
+
+/** A confidential page with redacted lines. Professional work is under NDA, so every pro project shows this instead of screenshots. Decorative. */
+function NdaPage({ className }: { className: string }) {
+    return (
+        <svg aria-hidden="true" viewBox="0 0 120 150" className={`shrink-0 ${className}`}>
+            <rect x="0.5" y="0.5" width="119" height="149" rx="6" vectorEffect="non-scaling-stroke" className="fill-surface stroke-border" />
+            <rect x="12" y="13" width="56" height="7" rx="2" className="fill-text opacity-80" />
+            <rect x="82" y="11" width="26" height="12" rx="3" vectorEffect="non-scaling-stroke" className="fill-none stroke-accent" />
+            <text x="95" y="19.5" textAnchor="middle" className="fill-accent font-mono text-[7px]">
+                NDA
+            </text>
+            {LINES.map(([y, x, width, redacted]) =>
+                redacted ? <rect key={`${x}-${y}`} x={x} y={y - 1} width={width} height="6" rx="1" className="fill-text" /> : <rect key={`${x}-${y}`} x={x} y={y} width={width} height="4" rx="2" className="fill-muted opacity-35" />,
+            )}
+        </svg>
+    );
+}
+
+/** The NDA page with a caption, for the featured project and the project modal */
+export function NdaVisual({ pageClassName }: { pageClassName: string }) {
+    return (
+        <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-4">
+            <NdaPage className={pageClassName} />
+            <p className="font-mono text-[0.625rem] text-muted">NDA · client work, details kept private</p>
+        </div>
+    );
+}
+
+/** Small visual beside a list row: a browser frame for side projects (until there are screenshots), the NDA page for pro work. Decorative. */
 export function ProjectThumb({ project }: { project: Project }) {
     return (
         <div aria-hidden="true" className="flex h-25 w-40 shrink-0 rounded-md border border-border bg-soft p-2.5">
@@ -16,17 +59,15 @@ export function ProjectThumb({ project }: { project: Project }) {
                     <div className="grid flex-1 place-items-center font-mono text-[0.625rem] text-muted">{project.domain}</div>
                 </div>
             ) : (
-                <div className="flex flex-1 items-center justify-center gap-1 font-mono text-[0.5625rem]">
-                    <span className="rounded border border-accent bg-surface p-1.5">{project.flow[0]}</span>
-                    <span className="text-accent">→</span>
-                    <span className="rounded border border-accent bg-surface p-1.5">{project.flow[1]}</span>
+                <div className="flex flex-1 items-center justify-center">
+                    <NdaPage className="h-full" />
                 </div>
             )}
         </div>
     );
 }
 
-/** Large 16:10 placeholder for the featured project */
+/** Large 16:10 visual for the featured project */
 export function ProjectHero({ project }: { project: Project }) {
     return (
         <div className="flex aspect-16/10 min-h-0 min-w-0 max-w-xl flex-[1_1_32.5rem] self-start overflow-hidden rounded-[0.625rem] border border-border bg-soft p-6">
@@ -47,17 +88,7 @@ export function ProjectHero({ project }: { project: Project }) {
                     </svg>
                 </div>
             ) : (
-                <div role="img" aria-label={`Architecture diagram: ${project.flow.join(", then ")}`} className="flex min-w-0 flex-1 flex-col items-center justify-center gap-6 font-mono">
-                    <div className="flex w-full max-w-lg items-center">
-                        {project.flow.map((step, i) => (
-                            <div key={step} className="contents">
-                                {i > 0 && <span className="w-5 shrink-0 border-accent border-t border-dashed" />}
-                                <span className="flex-1 rounded-lg border border-accent bg-surface px-1 py-3 text-center text-[0.6875rem]">{step}</span>
-                            </div>
-                        ))}
-                    </div>
-                    <span className="text-[0.625rem] text-muted">NDA · architecture diagram</span>
-                </div>
+                <NdaVisual pageClassName="h-[min(11rem,60%)]" />
             )}
         </div>
     );

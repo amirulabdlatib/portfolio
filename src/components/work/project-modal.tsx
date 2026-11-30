@@ -3,6 +3,7 @@
 import { type PointerEvent, useEffect, useRef } from "react";
 import type { Project } from "@/types/content";
 import { projectTag } from "./project-tag";
+import { NdaVisual } from "./project-visual";
 
 const LABEL = "mb-1 font-mono text-accent text-xs";
 
@@ -35,8 +36,9 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
             }}
             className="m-auto max-h-[88dvh] w-[calc(100%-2.5rem)] max-w-160 overflow-y-auto overscroll-contain rounded-2xl border border-border bg-surface text-text shadow-[0_24px_64px_rgb(0_0_0/0.25)] backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-[rgb(9_9_11/0.6)] backdrop:backdrop-blur-xs"
         >
-            <div className="relative grid aspect-16/7 place-items-center border-border border-b bg-soft">
-                <p className="font-mono text-muted text-xs">{project.category === "side" ? "screenshot placeholder" : "architecture diagram placeholder"}</p>
+            {/* Grows past 16:7 if the NDA page needs it */}
+            <div className="relative flex aspect-16/7 items-center justify-center border-border border-b bg-soft p-6">
+                {project.category === "side" ? <p className="font-mono text-muted text-xs">screenshot placeholder</p> : <NdaVisual pageClassName="h-28 desktop:h-40" />}
                 <form method="dialog" className="absolute top-3 right-3">
                     <button type="submit" aria-label="Close project details" className="grid size-11 cursor-pointer place-items-center rounded-full border border-border bg-surface">
                         <span aria-hidden="true">✕</span>

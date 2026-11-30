@@ -14,7 +14,6 @@ export const projects: Project[] = [
     {
         name: "AgroTech Management",
         category: "pro",
-        flow: ["UI", "Laravel", "SQL Server"],
         purpose: "Run estate operations, attendance and payroll for a plantation group in one system.",
         description: "Plantation estate and payroll system. Rewrote stored procedures in T-SQL (130,000ms → 112ms) and fixed N+1 queries for ~10x faster reports.",
         stack: ["Laravel", "SQL Server", "jQuery", "Linux"],
@@ -38,7 +37,6 @@ export const projects: Project[] = [
     {
         name: "Law Firm System",
         category: "pro",
-        flow: ["Docs", "RAG", "LLM"],
         purpose: "Cut the manual work of pulling key details out of legal documents.",
         description: "Task management modules plus a proof of concept that extracts data from legal documents with RAG.",
         stack: ["Laravel", "MySQL", "RAG", "LLM"],
@@ -54,7 +52,6 @@ export const projects: Project[] = [
     {
         name: "Job Platform",
         category: "pro",
-        flow: ["Livewire", "Laravel", "Payments"],
         purpose: "Connect employers and job seekers, with payments built in.",
         description: "Job board with payment and currency API integration. 85% SEMrush SEO score.",
         stack: ["Laravel", "Livewire", "Filament", "MySQL"],

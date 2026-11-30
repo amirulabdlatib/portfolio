@@ -14,9 +14,8 @@ export type Project = {
           url?: string;
       }
     | {
+          /** Under NDA: always shown with the NDA page illustration, never screenshots */
           category: "pro";
-          /** Boxes of the architecture-diagram placeholder (NDA work) */
-          flow: [string, string, string];
       }
 );
 

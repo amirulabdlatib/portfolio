@@ -7,7 +7,7 @@ const STEPS = [
     { title: "Ship", note: "Live, supported and maintained" },
 ];
 
-/** 4:5 blueprint tile in place of a photo: how I work, top to bottom, in the Work diagrams' style */
+/** 4:5 blueprint tile in place of a photo: how I work, as accent-bordered steps joined by dashed lines */
 function Process() {
     return (
         // No overflow clip, so the tile grows past 4:5 if the user's text size needs it
