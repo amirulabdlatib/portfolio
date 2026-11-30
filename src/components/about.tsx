@@ -11,7 +11,7 @@ export function About() {
 
                 <div className="max-w-2xl">
                     <h2 id="about-title" className="text-section">
-                        I start with your problem, not with code.
+                        Start with your needs, not with code.
                     </h2>
                     <p className="mt-6 text-pretty text-[1.0625rem]">
                         Full-stack developer and AWS Certified Solutions Architect based in Kuala Lumpur. Before I write any code, I take the time to understand how your business works, where it gets stuck, and what a good result looks like
