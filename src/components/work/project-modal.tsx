@@ -54,12 +54,12 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
             className="project-modal m-auto max-h-[88dvh] w-[calc(100%-2.5rem)] max-w-160 overflow-y-auto overscroll-contain rounded-2xl border border-border bg-surface text-text shadow-[0_24px_64px_rgb(0_0_0/0.25)] backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-[rgb(9_9_11/0.6)] backdrop:backdrop-blur-xs"
         >
             <div className="relative flex aspect-16/7 items-center justify-center border-border border-b p-6">
-                {project.category === "pro" ? (
+                {project.nda ? (
                     <NdaVisual />
                 ) : project.image ? (
                     <Screenshot image={project.image} sizes="(width < 45rem) 100vw, 640px" alt={`Screenshot of ${project.name}`} />
                 ) : (
-                    <p className="font-mono text-muted text-xs">screenshot placeholder</p>
+                    <p className="font-mono text-muted text-xs">{project.domain}</p>
                 )}
                 <button type="button" onClick={requestClose} aria-label="Close project details" className="absolute top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full border border-border bg-surface">
                     <span aria-hidden="true">✕</span>
@@ -93,7 +93,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
                     ))}
                 </ul>
 
-                {project.category === "side" && project.url && (
+                {!project.nda && project.url && (
                     <div className="flex flex-wrap gap-3 pt-1">
                         <a href={project.url} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-1.5 rounded-lg bg-accent px-5 font-semibold text-on-accent">
                             Visit live site <span aria-hidden="true">↗</span>

@@ -29,7 +29,7 @@ const ROWS = [
     [134, true],
 ] as const;
 
-/** A side project's screenshot, filling its (positioned) parent from the top. `sizes` is its rendered width. */
+/** A project's screenshot, filling its (positioned) parent from the top. `sizes` is its rendered width. */
 export function Screenshot({ image, sizes, alt = "" }: { image: StaticImageData; sizes: string; alt?: string }) {
     return <Image src={image} alt={alt} fill sizes={sizes} placeholder="blur" className="object-cover object-top" />;
 }
@@ -104,9 +104,9 @@ export function NdaVisual() {
     );
 }
 
-/** Small visual beside a list row: the NDA screen for pro work, the screenshot if a side project has one, otherwise a browser frame. Decorative. */
+/** Small visual beside a list row: the NDA screen if `nda` is true, the screenshot if there is one, otherwise a browser frame. Decorative. */
 export function ProjectThumb({ project }: { project: Project }) {
-    if (project.category === "pro") {
+    if (project.nda) {
         return (
             <div aria-hidden="true" className={THUMB_FRAME}>
                 <NdaScreen />
@@ -134,9 +134,9 @@ export function ProjectThumb({ project }: { project: Project }) {
     );
 }
 
-/** Large 16:10 visual for the featured project: the NDA screen for pro work, the screenshot if a side project has one, otherwise a browser frame */
+/** Large 16:10 visual for the featured project: the NDA screen if `nda` is true, the screenshot if there is one, otherwise a browser frame */
 export function ProjectHero({ project }: { project: Project }) {
-    if (project.category === "pro") {
+    if (project.nda) {
         return (
             <div className={HERO_FRAME}>
                 <NdaVisual />

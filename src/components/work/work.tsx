@@ -13,7 +13,8 @@ import { ProjectHero, ProjectThumb } from "./project-visual";
 const FILTERS = [
     { id: "all", label: "All", noun: "" },
     { id: "pro", label: "Professional", noun: "professional " },
-    { id: "side", label: "Side projects", noun: "side " },
+    { id: "side", label: "Side", noun: "side " },
+    { id: "cloud", label: "Cloud", noun: "cloud " },
 ] as const;
 
 /** Rows under the featured project at first, and added by each "Load more" */
@@ -52,7 +53,8 @@ export function Work() {
     /** Counts clicks, so only the latest one swaps the list when its fade-out ends */
     const switchRef = useRef(0);
 
-    const visible = projects.filter((project) => filter === "all" || project.category === filter);
+    // The first one is featured
+    const visible = projects.filter((project) => filter === "all" || project.category === filter).sort((a, b) => Number(b.featuredIn?.includes(filter) ?? false) - Number(a.featuredIn?.includes(filter) ?? false));
     const remaining = Math.max(0, visible.length - 1 - shown);
     const noun = FILTERS.find(({ id }) => id === filter)?.noun;
 

@@ -1,0 +1,56 @@
+import type { Project } from "@/types/content";
+
+export const professional: Project[] = [
+    {
+        name: "AgroTech Management",
+        createdAt: "2026-02",
+        featuredIn: ["all", "pro"],
+        category: "pro",
+        nda: true,
+        industry: "Agritech",
+        purpose: "Run estate operations, attendance and payroll for a plantation group across Malaysia in one system.",
+        description:
+            "End-to-end plantation payroll with Malaysian statutory compliance (EPF, SOCSO, EIS, PCB), overtime, allowances and bank file exports. Rewrote MySQL stored procedures in T-SQL (130,000ms → 112ms) and made reports ~10x faster.",
+        stack: ["Laravel", "SQL Server", "jQuery", "Linux"],
+    },
+    {
+        name: "Talent Management System",
+        createdAt: "2025-05",
+        category: "pro",
+        nda: true,
+        industry: "Edtech",
+        purpose: "Give secondary schools one place to follow each student's activities, results and strengths.",
+        description: "Edtech startup platform for secondary schools. Built the co-curriculum and exam result modules, an AI chatbot integration and an MBTI personality test for students.",
+        stack: ["Laravel", "MySQL", "jQuery", "Linux"],
+    },
+    {
+        name: "Debt Recovery System",
+        createdAt: "2024-07",
+        category: "pro",
+        nda: true,
+        industry: "Fintech",
+        purpose: "Give a recovery team one place to manage overdue accounts.",
+        description: "Web-based debt recovery system for keeping track of overdue accounts and following up on repayments.",
+        stack: ["Laravel", "MySQL"],
+    },
+    {
+        name: "Job Platform",
+        createdAt: "2024-07",
+        category: "pro",
+        nda: true,
+        industry: "HR tech",
+        purpose: "Connect employers and job seekers, with payments built in.",
+        description: "Job board with payment and currency API integration. 85% SEMrush SEO score.",
+        stack: ["Laravel", "Livewire", "Filament", "MySQL"],
+    },
+    {
+        name: "Law Firm System",
+        createdAt: "2025-03",
+        category: "pro",
+        nda: true,
+        industry: "Legal tech",
+        purpose: "Cut the manual work of pulling key details out of legal documents.",
+        description: "Task management modules plus a proof of concept that extracts data from legal documents with RAG.",
+        stack: ["Laravel", "MySQL", "RAG", "LLM"],
+    },
+];

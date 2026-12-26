@@ -7,7 +7,7 @@ const STATS = [
     { value: "10+", label: "Tools in my day-to-day stack" },
     // TODO: later, swap the line above for this one, with the real project count in place of [X]
     // { value: "[X]+", label: "Professional & freelance projects delivered" },
-    { value: "6", label: "Industries served" },
+    { value: "7", label: "Industries served" },
     { value: "4", label: "Professional certifications" },
 ];
 
